@@ -1,0 +1,120 @@
+import type { Config } from "tailwindcss";
+
+export default {
+  content: ["./src/**/*.{ts,tsx,html}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        pixel: ['"Press Start 2P"', "monospace"],
+        pixelText: ['"VT323"', "monospace"],
+      },
+      colors: {
+        pkmn: {
+          night: "#0e1230",
+          nightDeep: "#070a1f",
+          panel: "#1a1f3d",
+          panelEdge: "#3a3f6e",
+          frame: "#10142c",
+          gold: "#f5c64a",
+          goldDeep: "#a87a1f",
+          olive: "#5a6a3a",
+          oliveDeep: "#3b4825",
+          hpGreen: "#54e07a",
+          hpYellow: "#f6d24a",
+          hpRed: "#e54848",
+          textCream: "#f4ecd6",
+        },
+        type: {
+          normal: "#a8a878",
+          fire: "#f08030",
+          water: "#6890f0",
+          electric: "#f8d030",
+          grass: "#78c850",
+          ice: "#98d8d8",
+          fighting: "#c03028",
+          poison: "#a040a0",
+          ground: "#e0c068",
+          flying: "#a890f0",
+          psychic: "#f85888",
+          bug: "#a8b820",
+          rock: "#b8a038",
+          ghost: "#705898",
+          dragon: "#7038f8",
+          dark: "#705848",
+          steel: "#b8b8d0",
+          fairy: "#ee99ac",
+        },
+      },
+      boxShadow: {
+        pixel: "0 0 0 2px #000, 0 4px 0 0 #000",
+        pixelInset: "inset 0 0 0 2px #000",
+      },
+      keyframes: {
+        twinkle: {
+          "0%, 100%": { opacity: "0.4" },
+          "50%": { opacity: "1" },
+        },
+        floaty: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-6px)" },
+        },
+        shake: {
+          "0%, 100%": { transform: "translate(0,0)" },
+          "20%": { transform: "translate(-6px, 4px)" },
+          "40%": { transform: "translate(6px, -4px)" },
+          "60%": { transform: "translate(-4px, 2px)" },
+          "80%": { transform: "translate(4px, -2px)" },
+        },
+        spinSlow: {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
+        blink: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0" },
+        },
+        flash: {
+          "0%, 100%": { filter: "brightness(1)" },
+          "50%": { filter: "brightness(4) saturate(0)" },
+        },
+        "coin-spin-left": {
+          "0%":   { transform: "translate(-30px, 60px) rotate(0deg) scale(0.7)" },
+          "25%":  { transform: "translate(-90px, -40px) rotate(360deg) scale(0.9)" },
+          "50%":  { transform: "translate(-30px, -80px) rotate(720deg) scale(1.0)" },
+          "75%":  { transform: "translate(30px, -40px) rotate(1080deg) scale(0.9)" },
+          "100%": { transform: "translate(-50px, 0) rotate(1440deg) scale(0.95)" },
+        },
+        "coin-spin-right": {
+          "0%":   { transform: "translate(30px, 60px) rotate(0deg) scale(0.7)" },
+          "25%":  { transform: "translate(90px, -40px) rotate(-360deg) scale(0.9)" },
+          "50%":  { transform: "translate(30px, -80px) rotate(-720deg) scale(1.0)" },
+          "75%":  { transform: "translate(-30px, -40px) rotate(-1080deg) scale(0.9)" },
+          "100%": { transform: "translate(50px, 0) rotate(-1440deg) scale(0.95)" },
+        },
+        "coin-count": {
+          "0%":   { transform: "scale(0.4)", opacity: "0" },
+          "30%":  { transform: "scale(1.4)", opacity: "1" },
+          "100%": { transform: "scale(1)",   opacity: "1" },
+        },
+        "coin-result": {
+          "0%":   { transform: "scale(0.6)", opacity: "0" },
+          "60%":  { transform: "scale(1.15)", opacity: "1" },
+          "100%": { transform: "scale(1)",   opacity: "1" },
+        },
+      },
+      animation: {
+        twinkle: "twinkle 2s ease-in-out infinite",
+        floaty: "floaty 3s ease-in-out infinite",
+        shake: "shake 400ms ease-in-out",
+        spinSlow: "spinSlow 6s linear infinite",
+        blink: "blink 1s steps(2) infinite",
+        flash: "flash 200ms ease-in-out",
+        "coin-spin-left": "coin-spin-left 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards",
+        "coin-spin-right": "coin-spin-right 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards",
+        "coin-count": "coin-count 700ms ease-out forwards",
+        "coin-result": "coin-result 500ms ease-out forwards",
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;

@@ -1,0 +1,14 @@
+{
+  "name": "pokemon-battle-rooms",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev:api": "bun --cwd apps/api run dev",
+    "dev:web": "bun --cwd apps/web run dev",
+    "seed": "bun --cwd apps/api run seed",
+    "build:web": "bun --cwd apps/web run build",
+    "start:web": "bun --cwd apps/web run start",
+    "start:api": "bun --cwd apps/api run start"
+  }
+}

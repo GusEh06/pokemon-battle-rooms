@@ -1,0 +1,73 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    env_file:
+      - .env
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: pokemon_battle
+      API_PORT: 3001
+      WEB_ORIGIN: http://localhost:3000
+    ports:
+      - "3001:3001"
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        VITE_CLERK_PUBLISHABLE_KEY: pk_test_ZGVzdGluZWQtamVubmV0LTQuY2xlcmsuYWNjb3VudHMuZGV2JA
+        VITE_STRIPE_PUBLISHABLE_KEY: pk_test_51TZgI3A22lUSfiTUR4HVUf8JzBeWpN5nAcc0rd6xDI789wx5QmmrxLlPgfVLshXK1npypDPPAswBbqEBYCIOm4AF00LnB8rknE
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      PUBLIC_API_URL: http://localhost:3001
+      PUBLIC_WS_URL: ws://localhost:3001
+    ports:
+      - "3000:3000"
+
+  seed:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: pokemon_battle
+      SEED_LIMIT: 300
+    command: ["bun", "run", "seed"]
+    profiles: ["seed"]
+
+  stripe-cli:
+    image: stripe/stripe-cli:latest
+    restart: unless-stopped
+    depends_on:
+      - api
+    env_file:
+      - .env
+    # Forwards Stripe events to the API container's webhook endpoint.
+    # In dev, the API skips signature verification when STRIPE_WEBHOOK_SECRET
+    # is the placeholder, so any forwarded event is accepted.
+    command: >
+      listen
+      --api-key ${STRIPE_SECRET_KEY}
+      --forward-to http://api:3001/api/payments/webhook
+      --skip-verify
+
+volumes:
+  mongo_data:
